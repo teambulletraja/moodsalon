@@ -622,16 +622,18 @@ html:not(.offers-off) .no-offers-only{display:none!important}
 .sf-hd{display:flex;align-items:center;gap:10px;justify-content:center;font-family:"Montserrat",sans-serif;font-weight:600;font-size:10px;letter-spacing:.22em;color:#5A3A2A}
 .sf-hd hr,.sf-ft hr{flex:0 1 46px;border:none;border-top:1px solid rgba(90,58,42,.45)}
 .sf-list{margin-top:8px}
-.sf-row{width:100%;display:flex;align-items:center;gap:8px;background:none;border:none;border-bottom:1px solid rgba(154,107,20,.28);padding:11px 2px;cursor:pointer;font-family:inherit;text-align:left;color:#4A2A1E}
+.sf-row{width:100%;display:flex;align-items:center;gap:8px;background:none;border:none;border-bottom:1px solid rgba(154,107,20,.28);padding:11px 2px;color:#4A2A1E}
 .sf-row:last-child{border-bottom:none}
-.sf-row:active{background:rgba(217,164,65,.12)}
 .sf-nm{flex:1;min-width:0;font-family:"Montserrat",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;line-height:1.25}
 .sf-nm small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:10px;letter-spacing:.02em;text-transform:none;color:var(--green);margin-top:2px}
 .sf-pr{text-align:right;flex-shrink:0;line-height:1.1}
 .sf-pr span{display:block;font-size:8.5px;letter-spacing:.16em;color:#7A5A48;text-transform:uppercase}
 .sf-pr b{font-family:"Montserrat",sans-serif;font-weight:700;font-size:16px;color:#4A2A1E}
 .sf-pr b i{font-style:normal;font-size:10px;font-weight:700;margin-left:2px}
-.sf-go{width:24px;height:24px;border-radius:50%;border:1px solid rgba(90,58,42,.3);display:flex;align-items:center;justify-content:center;color:#5A3A2A;flex-shrink:0}
+.sf-tag{display:block;width:fit-content;margin-top:3px;padding:2px 7px;border-radius:99px;background:var(--maroon);color:#fff;font-family:"DM Sans",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.06em}
+.sf-row .add-btn{flex-shrink:0;min-width:74px;min-height:36px;background:#fff}
+.sf-row .add-btn.added{background:var(--maroon)}
+.sf-note{margin-top:8px;text-align:center;font-size:11px;line-height:1.5;color:#6B4A3A}
 .sf-ft{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;font-family:"Montserrat",sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.3em;color:#5A3A2A}
 @media(min-width:760px){.sfrom{max-width:720px;margin:0 auto;padding:20px 26px 14px}.sf-nm{font-size:15px}.sf-pr b{font-size:20px}.sf-pr span{font-size:9.5px}}
 .svc-grp.flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .6s}
@@ -710,12 +712,13 @@ html:not(.offers-off) .no-offers-only{display:none!important}
   <div class="h-sec"><h3>Browse services</h3><a onclick="goServices('all')">See all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <div class="hgrid"><button class="hg" onclick="goServices('haircut')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6 19 19M8.6 15.4 19 5"/></svg></span>Hair cut</button><button class="hg" onclick="goServices('colour')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-1.5a1.5 1.5 0 0 0-1 2.6A1.7 1.7 0 0 1 12 21z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></span>Colour</button><button class="hg" onclick="goServices('spa')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 21l9-9"/></svg></span>Hair spa</button><button class="hg" onclick="goServices('facials')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Facials</button><button class="hg" onclick="goServices('skin')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/></svg></span>Skin care</button><button class="hg" onclick="goServices('nails')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="10" height="11" rx="2"/><path d="M10 10V6h4v4"/><path d="M11 6V3h2v3"/></svg></span>Nails</button><button class="hg" onclick="goServices('wax')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C12 4 6 10 6 18v2"/><path d="M20 4c0 8-6 13-12 13"/><path d="M6 18l-2 2"/></svg></span>Waxing</button><button class="hg" onclick="goServices('all')"><span class="hg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>All services</button></div>
 
-  <!-- STARTING FROM — prices live in STARTING_FROM in the script · tap a row → that service -->
-  <div class="h-sec"><h3>Starting from</h3><a onclick="goServices('all')">All services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <!-- STARTING FROM — prices live in STARTING_FROM in the script · + Add puts the offer in the cart at its offer price -->
+  <div class="h-sec"><h3>Mood offers</h3><a onclick="goServices('all')">Regular menu <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <div class="sfrom">
-    <div class="sf-hd"><hr>MOOD PRICE LIST<hr></div>
+    <div class="sf-hd"><hr>OFFER PRICES<hr></div>
     <div class="sf-list" id="sf-list"></div>
     <div class="sf-ft"><hr>LIMITED TIME OFFER<hr></div>
+    <div class="sf-note">Offer services are separate from our regular menu and are done with a different method. The festive 20% off doesn't apply to them.</div>
   </div>
 
   <!-- OFFERS (paused with OFFERS_LIVE=false) -->
@@ -1130,23 +1133,26 @@ function hydraName(n){
 const HYDRA=FLAT.find(g=>g.cat==='facials').items.map((i,k)=>({id:'h'+k,name:hydraName(i.n),base:i.n,price:i.p+HYDRA_UPGRADE}));
 
 // ══════════════ HOME · STARTING FROM — edit names / prices here ══════════════
-// cat = services tab it opens · grp = scrolls to that group (optional) · from:false hides "Starting from" · sub = small green line
+// These are offer services: separate from the regular menu, so their prices differ on purpose
+// id = cart id (keep unique) · from:false hides "Starting from" · sub = small green line
 const STARTING_FROM=[
-  {name:'Haircut + hair wash',price:500,cat:'haircut',sub:'Hair wash complimentary'},
-  {name:'Hair spa',price:699,cat:'spa'},
-  {name:'Hydra facial',price:1499,cat:'facials',grp:'hydra'},
-  {name:'Hair botox',price:3999,cat:'smoothen',grp:'bot'},
-  {name:'Manicure + pedicure',price:999,cat:'nails'},
-  {name:'Facial',price:1250,cat:'facials'},
-  {name:'Root touch-up',price:1199,cat:'colour',grp:'root-touch-up',from:false},
+  {id:'haircut',name:'Haircut + hair wash',price:500,sub:'Hair wash complimentary'},
+  {id:'spa',name:'Hair spa',price:699},
+  {id:'hydra',name:'Hydra facial',price:1499},
+  {id:'botox',name:'Hair botox',price:3999},
+  {id:'manipedi',name:'Manicure + pedicure',price:999},
+  {id:'facial',name:'Facial',price:1250},
+  {id:'root',name:'Root touch-up',price:1199,from:false},
 ];
 function renderStartingFrom(){
   const el=document.getElementById('sf-list');if(!el)return;
-  el.innerHTML=STARTING_FROM.map(x=>`<button class="sf-row" onclick="goServices('${x.cat}','${x.grp||''}')">
-    <span class="sf-nm">${h(x.name)}${x.sub?`<small>${h(x.sub)}</small>`:''}</span>
+  el.innerHTML=STARTING_FROM.map(x=>{
+    const uid='offer_'+x.id,a=inCart(uid),sub=x.from===false?'Mood offer':'Mood offer · starting price';
+    return `<div class="sf-row">
+    <span class="sf-nm">${h(x.name)}${x.sub?`<small>${h(x.sub)}</small>`:''}<span class="sf-tag">OFFER</span></span>
     <span class="sf-pr">${x.from===false?'':'<span>Starting from</span>'}<b>${inr(x.price)}/-<i>ONLY</i></b></span>
-    <span class="sf-go"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-  </button>`).join('');
+    <button class="add-btn${a?' added':''}" aria-label="${a?'Remove':'Add'} ${h(x.name)} offer" onclick="toggleCart('${uid}','${esc(x.name)}',${x.price},'${sub}','combo')">${a?'✓ Added':'+ Add'}</button>
+  </div>`}).join('');
 }
 
 // ══════════════ OFFERS — edit this list to change offers ══════════════
@@ -1414,6 +1420,7 @@ function renderWedding(){
     </div>`).join('');
 }
 function renderDeals(){
+  renderStartingFrom();
   renderWedding();
   renderFunctions();
   const peek=list=>list.slice().sort((a,b)=>a.price-b.price).map(d=>`<span class="peek">${h(d.name)}<b>${inr(d.price)}</b></span>`).join('');
@@ -1699,7 +1706,6 @@ updateUrgencyBar();
 updateHoursState();
 buildSlotsRow();
 renderDeals();
-renderStartingFrom();
 render();
 updateCount();
 route();
