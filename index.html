@@ -17,12 +17,12 @@
 <meta property="og:title" content="Wedding Season Edit · Mood Salon Mulund">
 <!-- OFFERS ON: <meta property="og:description" content="Wedding season offers are live: haircut + wash ₹399 · hair spa + haircut ₹699 · hydra facial ₹1,499. Book on WhatsApp."> -->
 <meta property="og:description" content="Haircut + wash from ₹500 · hair spa from ₹699 · hydra facial from ₹1,499 · facials from ₹1,250. Book on WhatsApp.">
-<meta property="og:image" content="https://moodsalon.online/og-image.jpg?v=wedding">
+<meta property="og:image" content="https://moodsalon.online/og-image.jpg?v=wedding2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mood Salon Wedding Season Edit">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://moodsalon.online/og-image.jpg?v=wedding">
+<meta name="twitter:image" content="https://moodsalon.online/og-image.jpg?v=wedding2">
 <script>
 // ══════════ OFFERS SWITCH ══════════
 // false = Offers tab, home offer cards, wedding looks strip and offer search are hidden (offers paused)
@@ -1046,8 +1046,9 @@ html:not(.offers-off) .no-offers-only{display:none!important}
   </div>
   <div class="bd-body">
     <div class="success-msg" id="succ">
-      <div class="sic">🎉</div>
-      <p><strong>Shaadi season booking request sent!</strong><br>Aishwarya will confirm your appointment via WhatsApp shortly. See you at Mood, and congratulations on the celebrations!</p>
+      <div class="sic">💬</div>
+      <p><strong>One last step: press Send in WhatsApp</strong><br>Your booking details are typed out and ready. We only receive your request once you send the message. Aishwarya will then confirm your appointment on WhatsApp.</p>
+      <p style="margin-top:10px">WhatsApp didn't open? Tap the button below.</p>
     </div>
     <div id="bform">
       <div class="bk-shaadi"><span style="font-size:22px">🌼</span><div><span class="script">Shaadi season at Mood</span><span class="offers-only">Wedding offers are already in their final price. </span>Book early, weekend slots fill fast.</div></div>
@@ -1068,7 +1069,7 @@ html:not(.offers-off) .no-offers-only{display:none!important}
   <div class="d-footer">
     <button class="btn btn-gold btn-full" onclick="submitBook()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-      Confirm via WhatsApp
+      <span id="bk-cta">Confirm via WhatsApp</span>
     </button>
   </div>
 </div>
@@ -1659,6 +1660,7 @@ function openBook(){
     csp.innerHTML=`<div class="csp-title">No services selected</div><p style="font-size:13px;color:var(--muted)">You can still book — mention what you need in the notes.</p>`;
   }
   document.getElementById('succ').classList.remove('show');
+  document.getElementById('bk-cta').textContent='Confirm via WhatsApp';
   document.getElementById('bform').style.display='block';
   selDate='';selTime='';people=1;setPeople(0);selFuncs=[];buildFuncChips();['name','phone','date','time'].forEach(clrErr);buildDates();buildTimes();
   document.getElementById('ov').classList.add('show');
@@ -1682,6 +1684,7 @@ function submitBook(){
   const totLine=saved>0?`Subtotal: ${inr(cartTotal())}\n20% off (regular services): −${inr(saved)}\nTotal: ${inr(discTotal())}`:`Total: ${inr(discTotal())}`;
   const msg=`Hi Aishwarya! 🌼 I'd like to book a Shaadi season appointment at Mood Salon.\n\nName: ${name}\nPhone: ${ph.slice(0,5)} ${ph.slice(5)}\nPeople: ${people}\n${selFuncs.length?'Function: '+selFuncs.join(', ')+'\n':''}Date: ${prettyDate(selDate)}\nTime: ${selTime}\n\nServices:\n${svcs}\n${totLine}${notes?'\n\nNotes: '+notes:''}`;
   document.getElementById('succ').classList.add('show');
+  document.getElementById('bk-cta').textContent='Open WhatsApp again';
   document.getElementById('bform').style.display='none';
   setTimeout(()=>window.open(`https://wa.me/918850268699?text=${encodeURIComponent(msg)}`,'_blank'),400);
 }
